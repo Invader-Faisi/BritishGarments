@@ -1,0 +1,91 @@
+﻿@model IEnumerable<Vendor>
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["title"] = "Vendors";
+}
+
+<div class="row my-2">
+
+    <div class="col-lg-4 col-md-6">
+        <div class="card h-100">
+            <div class="card-header pb-0">
+                <h6>Vendor Form</h6>
+            </div>
+            <div class="card-body p-3">
+                <form method="POST" asp-action="Insert" asp-controller="Vendor">
+                    <div class="input-group input-group-outline mb-3">
+                        <label class="form-label">Vendor Name</label>
+                        <input type="text" class="form-control" name="vendorName">
+                    </div>
+                    <div class="input-group input-group-outline mb-3">
+                        <label class="form-label">Product</label>
+                        <input type="text" class="form-control" name="vendorProduct">
+                    </div>
+                    <div class="input-group input-group-outline mb-3">
+                        <label class="form-label">Contact</label>
+                        <input type="text" class="form-control" name="vendorContact">
+                    </div>  
+                    <div class="input-group input-group-outline mb-3">
+                        <label class="form-label">Address</label>
+                        <input type="text" class="form-control" name="vendorAddress">
+                    </div> 
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-lg bg-gradient-dark btn-lg w-100 mt-4 mb-0">Add Vendor</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8 col-md-6 mb-md-0 mb-4">
+        <div class="card">
+            <div class="card-header pb-0">
+                <div class="row">
+                    <div class="col-lg-6 col-7">
+                        <h6>Vendors</h6>
+                    </div>           
+                </div>
+            </div>
+            <div class="card-body px-0 pb-2">
+                <div class="table-responsive">
+                    <table class="table align-items-center mb-0">
+                        <thead>
+                            <tr>
+                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Vendor</th>
+                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Product</th>
+                                <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Contact</th>
+                                <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Address</th>
+                                <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var vendor in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex px-2 py-1">
+                                            <h6 class="mb-0 text-sm">@vendor.VendorName</h6>
+                                        </div>
+                                    </td>
+                                    <td class="align-middle text-sm fw-bold">
+                                        <span class="text-xs font-weight-bold">@vendor.VendorProduct</span>
+                                    </td>
+                                    <td class="align-middle text-center text-sm">
+                                        <span class="text-xs font-weight-bold">@vendor.ContactNumber</span>
+                                    </td>
+                                    <td class="align-middle text-center text-sm">
+                                        <span class="text-xs font-weight-bold">@vendor.Address</span>
+                                    </td>
+                                    <td class="align-middle text-center text-sm"> 
+                                        <a asp-action="Delete" asp-controller="Vendor" asp-route-id="@vendor.VendorId" class="btn btn-link text-danger"> 
+                                            <i class="material-symbols-rounded opacity-10">delete</i>
+                                        </a> 
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>    
+</div>

@@ -1,0 +1,41 @@
+body {
+    font-family: 'Roboto Condensed', sans-serif;
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+.hero {
+    background-image: url('https://www.nobroker.in/blog/wp-content/uploads/2023/02/3.-Creating-a-Stunning-Window-Display-for-your-Clothes-Showroom-1.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 100px 0;
+}
+
+    .hero h1 {
+        font-size: 3rem;
+        font-weight: bold;
+    }
+
+.main{
+    margin-top:70px;
+}
+
+.product-card {
+    margin-bottom: 20px;
+}
+
+    .product-card img {
+        height: 200px;
+        object-fit: cover;
+    }
+
+.footer {
+    background-color: #343a40;
+    color: white;
+    text-align: center;
+    padding-top:10px;
+}

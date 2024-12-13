@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"/>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <!-- Google Font: Roboto Condensed -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <partial name="_Navbar"/>
+    </nav>
+    
+        <main role="main" class="pb-3 main">
+            @RenderBody()
+        </main>
+    
+
+    <!-- Footer -->
+    <div class="footer">
+           <partial name="_Footer" model="new User()"/>
+    </div> 
+
+    @if (TempData["message"] != null) 
+    { 
+        <script type="text/javascript"> 
+            $(document).ready(function () { 
+                toastr.success('@TempData["message"]'); 
+            }); 
+        </script>
+    } 
+    @if (TempData["error"] != null) 
+    { 
+        <script type="text/javascript"> 
+            $(document).ready(function () { 
+                toastr.error('@TempData["error"]'); 
+            }); 
+        </script> 
+    }
+  
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>    
+    <script src="~/js/site.js" asp-append-version="true"></script>   
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+﻿@model IEnumerable<Order>
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["title"] = "Invoices";
+}
+<div class="row my-2">    
+    <div class="col-lg-12 col-md-12 mb-md-0 mb-4">
+        <div class="card">
+        <div class="card-header pb-0">
+            <div class="row">
+                <div class="col-lg-6 col-7">
+                    <h6>Orders</h6>
+                </div>           
+            </div>
+        </div>
+        <div class="card-body px-0 pb-2">
+            <div class="table-responsive">
+            <table class="table align-items-center mb-0">
+                <thead>
+                <tr>
+                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Customer</th>
+                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Product</th>
+                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Quantity</th>
+                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Price</th>
+                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Total</th>
+                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Payment</th>
+                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Status</th>
+                </tr>
+                </thead>
+                <tbody>
+
+                @foreach (Order order in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex px-2 py-1">
+                                    <div>
+                                        <img src="data:image/jpeg;base64,@Convert.ToBase64String(@order.Product.ProductImage)" class="avatar avatar-sm me-3" alt="xd">
+                                    </div>
+                                    <div class="d-flex flex-column justify-content-center">
+                                        <h6 class="mb-0 text-sm">@order.User.UserName</h6>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="align-middle text-sm fw-bold">
+                                <span class="text-xs font-weight-bold">@order.TotalQuantity</span>
+                            </td>
+                            <td class="align-middle text-center text-sm">
+                                <span class="text-xs font-weight-bold">@order.Product.Price</span>
+                            </td>
+                            <td class="align-middle text-center text-sm">
+                                <span class="text-xs font-weight-bold">@order.TotalAmount</span>
+                            </td>
+                            <td class="align-middle text-center text-sm">
+                                <span class="text-xs font-weight-bold">@order.PaymentMethod</span>
+                            </td>
+                            <td class="align-middle text-center text-sm">
+                                <span class="text-xs font-weight-bold">@order.OrderStatus</span>
+                            </td>
+                            <td class="align-middle text-center text-sm"> 
+                                <a asp-action="ConfirmOrder" asp-controller="Product" asp-route-id="@order.OrderId" class="btn btn-link text-danger"> 
+                                <i class="material-symbols-rounded opacity-10">print</i>
+                                <span>Generate Invoice</span>
+                                </a> 
+                            </td>
+                        </tr>
+                    }
+
+                
+                </tbody>
+            </table>
+            </div>
+        </div>
+        </div>
+    </div>    
+</div>

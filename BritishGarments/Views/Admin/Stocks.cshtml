@@ -1,0 +1,70 @@
+﻿@model IEnumerable<Stock>
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["title"] = "Stocks";
+}
+<div class="row my-2">    
+    <div class="col-lg-12 col-md-12 mb-md-0 mb-4">
+        <div class="card">
+        <div class="card-header pb-0">
+            <div class="row">
+                <div class="col-lg-6 col-7">
+                    <h6>Stocks</h6>
+                </div>           
+            </div>
+        </div>
+        <div class="card-body px-0 pb-2">
+            <div class="table-responsive">
+            <table class="table align-items-center mb-0">
+                <thead>
+                <tr>
+                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Product</th>
+                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Category</th>
+                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Price</th>
+                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Quatity</th>
+                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Action</th>
+                </tr>
+                </thead>
+                <tbody>
+
+                @foreach (Stock product in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex px-2 py-1">
+                                    <div>
+                                        <img src="data:image/jpeg;base64,@Convert.ToBase64String(product.Product?.ProductImage)" class="avatar avatar-sm me-3" alt="xd">
+                                    </div>
+                                    <div class="d-flex flex-column justify-content-center">
+                                        <h6 class="mb-0 text-sm">@product.Product.Name</h6>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="align-middle text-sm fw-bold">
+                                <span class="text-xs font-weight-bold">@product.Product.Category?.CategoryName</span>
+                            </td>
+                            <td class="align-middle text-center text-sm">
+                                <span class="text-xs font-weight-bold">@product.Product.Price</span>
+                            </td>
+                            <td class="align-middle text-center text-sm">
+                                <input type="number" class="form-control" style="border:solid" name="StockQuantity" value="@product.Quantity" form="updateForm-@product.ProductId" />
+                            </td>
+                            <td class="align-middle text-center text-sm">
+                                <form asp-action="UpdateStock" asp-controller="Product" method="post" id="updateForm-@product.ProductId">
+                                    <input type="hidden" name="ProductId" value="@product.ProductId" />
+                                    <button type="submit" class="btn btn-link text-primary">
+                                        <i class="material-symbols-rounded opacity-10 text-success fw-bold">save</i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+
+                
+                </tbody>
+            </table>
+            </div>
+        </div>
+        </div>
+    </div>    
+</div>
